@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTide | Premium Research Formulations</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        bio: {
+                            navy: '#0B1120',
+                            card: '#111827',
+                            cyan: '#06b6d4',
+                            cyanGlow: '#22d3ee'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #f8fafc; }
+        .tab-content { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media print {
+            body { background-color: white !important; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .print-break-avoid { break-inside: avoid; }
+            * { color: black !important; background: transparent !important; box-shadow: none !important; }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased selection:bg-bio-cyan selection:text-white">
+
+    <header class="bg-bio-navy border-b border-gray-800 sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-5">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gray-800/50 p-2.5 rounded-xl border border-gray-700 shadow-inner no-print">
+                        <i class="fa-solid fa-dna text-bio-cyanGlow text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight">BioTide</h1>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-400 uppercase tracking-widest mt-0.5">Distribution & Formulations</p>
+                    </div>
+                </div>
+                
+                <div class="flex w-full md:w-auto items-center space-x-3 no-print" id="search-container">
+                    <div class="relative w-full sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="text" id="search-input" placeholder="Search catalog..." class="w-full pl-10 pr-4 py-2.5 bg-gray-900/50 border border-gray-700 text-white text-sm rounded-lg focus:outline-none focus:border-bio-cyan focus:ring-1 focus:ring-bio-cyan placeholder-gray-500 transition-all">
+                    </div>
+                    <button onclick="window.print()" class="flex items-center space-x-2 px-5 py-2.5 bg-white hover:bg-gray-100 text-bio-navy font-semibold text-sm rounded-lg transition-colors shadow-sm whitespace-nowrap">
+                        <i class="fa-solid fa-file-pdf text-red-500"></i>
+                        <span class="hidden sm:inline">Export</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-6 flex overflow-x-auto no-print pb-1 scrollbar-hide">
+                <div class="flex space-x-1 p-1 bg-gray-900 rounded-lg border border-gray-800 min-w-max">
+                    <button onclick="switchTab('internal')" id="tab-internal" class="flex items-center space-x-2 py-2 px-5 font-semibold text-sm rounded-md transition-all duration-200 bg-bio-cyan text-bio-navy shadow-sm">
+                        <i class="fa-solid fa-boxes-stacked"></i><span>Internal Wholesale</span>
+                    </button>
+                    <button onclick="switchTab('clinician')" id="tab-clinician" class="flex items-center space-x-2 py-2 px-5 font-semibold text-sm rounded-md transition-all duration-200 text-gray-400 hover:text-white hover:bg-gray-800">
+                        <i class="fa-solid fa-user-doctor"></i><span>Clinician MSRP</span>
+                    </button>
+                    <button onclick="switchTab('policies')" id="tab-policies" class="flex items-center space-x-2 py-2 px-5 font-semibold text-sm rounded-md transition-all duration-200 text-gray-400 hover:text-white hover:bg-gray-800">
+                        <i class="fa-solid fa-shield-halved"></i><span>Policies & Legal</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 tab-content">
+        
+        <div class="print-only mb-6 border-b-2 border-black pb-2">
+            <h2 class="text-2xl font-bold font-display" id="print-title">Internal Wholesale Catalog</h2>
+            <p class="text-sm text-gray-600 mt-1">Generated strictly for laboratory research use only.</p>
+        </div>
+
+        <div id="catalog-section">
+            <div class="mb-8 bg-amber-50 border border-amber-200 rounded-xl p-4 shadow-sm flex items-start space-x-4 print-break-avoid">
+                <i class="fa-solid fa-triangle-exclamation text-amber-500 text-lg mt-0.5"></i>
+                <div>
+                    <h3 class="font-bold text-amber-900 text-sm">Laboratory Research Use Only</h3>
+                    <p class="text-amber-700 text-sm mt-1">Products are not intended for human or veterinary use. By purchasing, you agree to our <button onclick="switchTab('policies')" class="underline font-semibold hover:text-amber-900 no-print">Terms & Conditions</button>.</p>
+                </div>
+            </div>
+
+            <div id="grid-container" class="space-y-12"></div>
+        </div>
+
+        <div id="policies-section" class="hidden space-y-6 print:hidden">
+            <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-200">
+                <h3 class="font-bold text-lg mb-2">Legal Disclaimer</h3>
+                <p class="text-gray-600">Products are furnished for LABORATORY RESEARCH USE ONLY...</p>
+             </div>
+        </div>
+    </main>
+
+    <script>
+        // Properly URL-encoded SVGs
+        const svgSpray = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='35' y='40' width='30' height='50' rx='3' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='2'/%3E%3Crect x='35' y='75' width='30' height='10' fill='%230B1120'/%3E%3Crect x='42' y='25' width='16' height='15' fill='%23f1f5f9' stroke='%23cbd5e1' stroke-width='1'/%3E%3Cpath d='M48 10 h4 v15 h-4 z' fill='%23e2e8f0'/%3E%3Cpath d='M42 20 h16 v5 h-16 z' fill='%23cbd5e1'/%3E%3Ctext x='50' y='60' font-family='sans-serif' font-size='6' font-weight='bold' fill='%2306b6d4' text-anchor='middle'%3EBIOTIDE%3C/text%3E%3C/svg%3E";
+        const svgCapsule = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='30' y='30' width='40' height='60' rx='5' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='2'/%3E%3Crect x='30' y='70' width='40' height='15' fill='%230B1120'/%3E%3Crect x='32' y='15' width='36' height='15' rx='2' fill='%23f8fafc' stroke='%23cbd5e1' stroke-width='1'/%3E%3Ctext x='50' y='55' font-family='sans-serif' font-size='7' font-weight='bold' fill='%2306b6d4' text-anchor='middle'%3EBIOTIDE%3C/text%3E%3C/svg%3E";
+        const svgVial = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='35' y='35' width='30' height='55' rx='4' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='2'/%3E%3Crect x='35' y='75' width='30' height='10' fill='%230B1120'/%3E%3Crect x='40' y='25' width='20' height='10' rx='1' fill='%23e2e8f0' stroke='%2394a3b8' stroke-width='1'/%3E%3Crect x='38' y='20' width='24' height='6' rx='1' fill='%23cbd5e1' stroke='%2394a3b8' stroke-width='1'/%3E%3Ctext x='50' y='58' font-family='sans-serif' font-size='6' font-weight='bold' fill='%2306b6d4' text-anchor='middle'%3EBIOTIDE%3C/text%3E%3C/svg%3E";
+
+        const rawData = [
+            { category: "Research Sprays", name: "SEMAX", strength: "50MG", volume: "30ml", wholesale: 30.00 },
+            { category: "Research Sprays", name: "NAD+", strength: "1500MG", volume: "30ml", wholesale: 16.00 },
+            { category: "Research Sprays", name: "BPC 157", strength: "30MG", volume: "30ml", wholesale: 25.00 },
+            { category: "Research Sprays", name: "BPC/TB", strength: "60MG", volume: "30ml", wholesale: 39.00 },
+            { category: "Research Capsules", name: "BPC/TB", strength: "500MCG/500MCG", volume: "60ct", wholesale: 33.00 },
+            { category: "Research Capsules", name: "BPC 157", strength: "500MCG", volume: "60ct", wholesale: 27.50 },
+            { category: "Research Capsules", name: "5-AMINO-1MQ", strength: "50MG", volume: "60ct", wholesale: 37.50 },
+            { category: "Featured Peptides (Vials)", name: "GLP-1", strength: "10mg", volume: "10 vials", wholesale: 18.20 },
+            { category: "Featured Peptides (Vials)", name: "GHK-Cu", strength: "50mg", volume: "10 vials", wholesale: 10.80 },
+            { category: "Featured Peptides (Vials)", name: "BPC 157", strength: "10mg", volume: "10 vials", wholesale: 13.90 },
+            { category: "Featured Peptides (Vials)", name: "MOTS-C", strength: "10mg", volume: "10 vials", wholesale: 16.15 }
+            // (Keep your existing full array here, shortened for brevity in this example)
+        ];
+
+        const catalogData = rawData.map(item => {
+            let imgSource = svgVial;
+            if (item.category.includes('Sprays')) imgSource = svgSpray;
+            if (item.category.includes('Capsules')) imgSource = svgCapsule;
+            
+            // Randomly assign a badge to make it look like a real store
+            let badge = null;
+            if (item.name.includes("BPC") || item.name.includes("GLP")) badge = "TOP SELLER";
+            else if (item.wholesale > 30) badge = "NEW";
+
+            return {
+                ...item,
+                image: imgSource,
+                badge: badge,
+                doctorPrice: item.wholesale * 1.5,
+                msrp: item.wholesale * 3
+            };
+        });
+
+        let currentTab = 'internal';
+        let searchQuery = '';
+        const currencyFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+        const searchInput = document.getElementById('search-input');
+        const gridContainer = document.getElementById('grid-container');
+        const catalogSection = document.getElementById('catalog-section');
+        const policiesSection = document.getElementById('policies-section');
+        const printTitle = document.getElementById('print-title');
+
+        const activeTabClasses = "bg-bio-cyan text-bio-navy shadow-sm".split(" ");
+        const inactiveTabClasses = "text-gray-400 hover:text-white hover:bg-gray-800".split(" ");
+
+        window.switchTab = function(tabId) {
+            currentTab = tabId;
+            ['internal', 'clinician', 'policies'].forEach(id => {
+                const btn = document.getElementById(`tab-${id}`);
+                btn.classList.remove(...activeTabClasses);
+                btn.classList.add(...inactiveTabClasses);
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove(...inactiveTabClasses);
+            activeBtn.classList.add(...activeTabClasses);
+
+            if (tabId === 'policies') {
+                catalogSection.classList.add('hidden');
+                policiesSection.classList.remove('hidden');
+            } else {
+                catalogSection.classList.remove('hidden');
+                policiesSection.classList.add('hidden');
+                printTitle.textContent = tabId === 'internal' ? 'Internal Wholesale Catalog' : 'Clinician MSRP Catalog';
+                renderGrid();
+            }
+        };
+
+        function renderGrid() {
+            const filtered = catalogData.filter(item =>
+                item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                item.category.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+
+            const grouped = filtered.reduce((acc, item) => {
+                if (!acc[item.category]) acc[item.category] = [];
+                acc[item.category].push(item);
+                return acc;
+            }, {});
+
+            if (Object.keys(grouped).length === 0) {
+                gridContainer.innerHTML = `<div class="text-center py-20"><p>No compounds found.</p></div>`;
+                return;
+            }
+
+            let htmlStr = '';
+
+            for (const [category, items] of Object.entries(grouped)) {
+                htmlStr += `
+                    <div class="print-break-avoid">
+                        <div class="flex items-center justify-between mb-6 border-b border-gray-200 pb-2">
+                            <h3 class="text-2xl font-bold text-gray-900 font-display">${category}</h3>
+                            <span class="text-sm font-semibold text-gray-500">${items.length} Products</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                `;
+
+                items.forEach(item => {
+                    const badgeHtml = item.badge ? `<span class="absolute top-3 left-3 bg-bio-cyan text-bio-navy text-[10px] font-bold px-2.5 py-1 rounded tracking-wider uppercase z-10 shadow-sm">${item.badge}</span>` : '';
+                    
+                    let priceHtml = '';
+                    if (currentTab === 'internal') {
+                        priceHtml = `<span class="text-xl font-bold text-gray-900">${currencyFormatter.format(item.wholesale)}</span>`;
+                    } else {
+                        priceHtml = `
+                            <div class="flex flex-col">
+                                <span class="text-sm text-gray-400 line-through">${currencyFormatter.format(item.msrp)}</span>
+                                <span class="text-xl font-bold text-bio-cyan">${currencyFormatter.format(item.doctorPrice)}</span>
+                            </div>`;
+                    }
+
+                    htmlStr += `
+                        <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group relative">
+                            ${badgeHtml}
+                            <div class="relative bg-gray-50/50 p-8 h-64 flex items-center justify-center border-b border-gray-100">
+                                <img src="${item.image}" alt="${item.name}" class="h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            
+                            <div class="p-5 flex flex-col flex-grow">
+                                <div class="mb-4">
+                                    <h4 class="text-lg font-bold text-gray-900 font-display mb-1">${item.name}</h4>
+                                    <div class="flex items-center text-sm text-gray-500 space-x-2">
+                                        <span>${item.strength}</span>
+                                        <span>•</span>
+                                        <span>${item.volume}</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-auto flex items-end justify-between">
+                                    ${priceHtml}
+                                    <button class="w-10 h-10 bg-gray-100 hover:bg-bio-navy hover:text-white text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm no-print">
+                                        <i class="fa-solid fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                htmlStr += `</div></div>`;
+            }
+            gridContainer.innerHTML = htmlStr;
+        }
+
+        searchInput.addEventListener('input', (e) => { searchQuery = e.target.value; renderGrid(); });
+        renderGrid();
+    </script>
+</body>
+</html>
